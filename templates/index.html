@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UTBrew – Your Virtual Barista</title>
+    <style>
+      :root {
+        --coffee-dark: #8b4513;
+        --coffee-light: #c79a6b;
+        --bg: #f7f3ee;
+        --white: #ffffff;
+        --text: #2b2b2b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 16px;
+      }
+      .container {
+        width: 100%;
+        max-width: 820px;
+        background: var(--white);
+        border-radius: 16px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        border: 1px solid #e8e2da;
+      }
+      .header {
+        background: linear-gradient(
+          135deg,
+          var(--coffee-dark),
+          var(--coffee-light)
+        );
+        color: white;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      .title {
+        font-size: 1.2rem;
+        line-height: 1.3;
+      }
+      .subtitle {
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+
+      .chat {
+        height: 60vh;
+        overflow-y: auto;
+        padding: 20px;
+        scroll-behavior: smooth;
+        background: linear-gradient(0deg, #fff, #fff),
+          url('data:image/svg+xml,%3Csvg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"%3E%3Ccircle cx="2" cy="2" r="2" fill="%23e9e1d8"/%3E%3C/svg%3E');
+      }
+      .msg {
+        display: flex;
+        gap: 12px;
+        margin: 10px 0;
+        align-items: flex-end;
+      }
+      .msg.user {
+        flex-direction: row-reverse;
+      }
+      .bubble {
+        max-width: 72%;
+        padding: 12px 14px;
+        border-radius: 14px;
+        line-height: 1.4;
+        font-size: 0.96rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      .user .bubble {
+        background: var(--coffee-light);
+        color: #1a120a;
+        border-bottom-right-radius: 4px;
+      }
+      .bot .bubble {
+        background: #fff;
+        border: 1px solid #eee3d9;
+        border-bottom-left-radius: 4px;
+      }
+
+      .inputbar {
+        display: flex;
+        gap: 10px;
+        padding: 14px;
+        border-top: 1px solid #eee3d9;
+        background: #fff;
+      }
+      input[type="text"] {
+        flex: 1;
+        padding: 12px 14px;
+        border: 1px solid #e0d7cd;
+        border-radius: 12px;
+        font-size: 1rem;
+        outline: none;
+      }
+      button {
+        padding: 12px 18px;
+        background: var(--coffee-dark);
+        color: white;
+        border: 0;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:hover {
+        filter: brightness(1.05);
+      }
+      .hint {
+        padding: 0 20px 16px;
+        color: #6a5e54;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo">UT</div>
+        <div>
+          <div class="title">UTBrew – Your Virtual Barista</div>
+          <div class="subtitle">
+            Sebut aja preferensi: pahit, manis, creamy, panas, dingin, latte,
+            espresso, cappuccino, atau mood kamu.
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="chat"
+        class="chat"
+        aria-live="polite"
+        aria-label="Chat window"
+      ></div>
+
+      <div class="inputbar">
+        <input
+          id="message"
+          type="text"
+          placeholder="Tulis pesan kamu di sini..."
+        />
+        <button id="send">Brew!</button>
+      </div>
+    </div>
+
+    <script>
+      const chatEl = document.getElementById("chat");
+      const inputEl = document.getElementById("message");
+      const sendBtn = document.getElementById("send");
+      let typingRow = null;
+
+      function addMessage(text, sender = "bot") {
+        const row = document.createElement("div");
+        row.className = `msg ${sender}`;
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.textContent = text;
+        row.appendChild(bubble);
+        chatEl.appendChild(row);
+        chatEl.scrollTop = chatEl.scrollHeight;
+      }
+
+      function showTyping() {
+        hideTyping();
+        typingRow = document.createElement("div");
+        typingRow.className = "msg bot";
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.textContent = "Barista lagi nyeduh…";
+        typingRow.appendChild(bubble);
+        chatEl.appendChild(typingRow);
+        chatEl.scrollTop = chatEl.scrollHeight;
+      }
+
+      function hideTyping() {
+        if (typingRow && typingRow.parentNode) {
+          typingRow.parentNode.removeChild(typingRow);
+          typingRow = null;
+        }
+      }
+
+      async function sendMessage() {
+        const text = inputEl.value.trim();
+        if (!text) return;
+        addMessage(text, "user");
+        inputEl.value = "";
+        showTyping();
+
+        try {
+          const res = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: text }),
+          });
+          const data = await res.json();
+          // Simulasi barista "mengetik" sebentar
+          setTimeout(() => {
+            hideTyping();
+            addMessage(data.reply || "Oops, mesin lagi sibuk. Coba lagi ya ☕");
+          }, 350);
+        } catch (e) {
+          hideTyping();
+          addMessage(
+            "Lagi ada gangguan kecil di mesin. Coba lagi sebentar ya ☕"
+          );
+        }
+      }
+
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") sendMessage();
+      });
+      sendBtn.addEventListener("click", sendMessage);
+
+      addMessage(
+        "Halo! UTBrew di sini — Your Virtual Barista. Mau dibikinin apa?"
+      );
+    </script>
+  </body>
+</html>

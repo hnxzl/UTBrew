@@ -1,0 +1,218 @@
+{
+  "rules": [
+    {
+      "keyword": ["pahit", "strong", "nendang", "bold"],
+      "responses": [
+        "Coba espresso shot, biar langsung melek kayak dikejar deadline!",
+        "Kalau suka pahit, Americano masuk nih buat kamu.",
+        "Pahit? Nih, long black — simple tapi nendang.",
+        "Mau rasa yang tegas? Ristretto bisa jadi pilihan jagoan."
+      ]
+    },
+    {
+      "keyword": [
+        "gasuka kacang",
+        "ga suka kacang",
+        "gak suka kacang",
+        "nggak suka kacang",
+        "tidak suka kacang",
+        "anti kacang",
+        "tanpa kacang",
+        "jangan kacang",
+        "no nuts",
+        "no hazelnut",
+        "no kacang",
+        "hazelnut no"
+      ],
+      "responses": [
+        "Noted, tanpa kacang ya. Gue arahin ke opsi non-kacang.",
+        "Oke, skip hazelnut. Vanilla, caramel, atau mocha bisa jadi pilihan aman.",
+        "Siap, no nuts. Bilang preferensi lain: manis, creamy, panas atau dingin.",
+        "Catat: tanpa kacang. Gue bakal hindarin hazelnut di rekomendasi berikutnya."
+      ]
+    },
+    {
+      "keyword": ["kemanisan", "terlalu manis", "too sweet", "kemanisaan"],
+      "responses": [
+        "Kalau kemanisan, coba minta less syrup. Flat white atau latte half-sweet bakal lebih balance.",
+        "Biar nggak kemanisan, pilih cappuccino atau americano splash milk — manisnya lebih ringan.",
+        "Mau tetap manis tapi nggak lebay? Vanilla latte less sugar atau piccolo latte cocok.",
+        "Cobain mocha dengan less chocolate, biar cokelatnya nggak ngalahin kopinya."
+      ]
+    },
+    {
+      "keyword": ["kurang manis", "tambahin manis", "kurang gula"],
+      "responses": [
+        "Kurang manis? Kita bisa tambah syrup vanilla sedikit biar pas.",
+        "Biar manisnya naik dikit, caramel drizzle bisa jadi solusi.",
+        "Tambah brown sugar boleh, tapi pelan-pelan biar tetap seimbang."
+      ]
+    },
+    {
+      "keyword": ["manis", "gula", "sweet", "caramel"],
+      "responses": [
+        "Lagi pengin yang manis? Caramel macchiato siap jadi pelukan hangat dalam gelas!",
+        "Cobain caramel latte — manis, wangi, bikin senyum balik lagi.",
+        "Vanilla latte bisa, manisnya pas dan tetap kopinya kerasa.",
+        "Mau ekstra manis? Caffè mocha dengan cokelatnya bikin hati adem."
+      ]
+    },
+    {
+      "keyword": [
+        "manis dan creamy",
+        "creamy dan manis",
+        "manis creamy",
+        "creamy manis"
+      ],
+      "responses": [
+        "Kalau pengin manis dan creamy, vanilla latte pas banget — lembut dan manisnya nggak lebay.",
+        "Caramel latte creamy, manisnya halus dan tetap kerasa kopinya.",
+        "Flat white dengan sedikit vanilla syrup bikin creamy-manis yang balance.",
+        "Piccolo latte kalau mau creamy tapi tetap ringan, bisa tambah vanilla biar manisnya pas."
+      ]
+    },
+    {
+      "keyword": ["creamy", "susu", "lembut", "milky"],
+      "responses": [
+        "Lagi butuh yang creamy? Gue buatin latte lembut biar mood kamu balik ✨.",
+        "Flat white juga oke, creamy tapi kopinya tetap bersuara.",
+        "Cappuccino foam-nya tebal, creamy-nya pas buat santai.",
+        "Piccolo latte kalau mau creamy tapi tetap berasa kuat kopinya."
+      ]
+    },
+    {
+      "keyword": ["dingin", "es", "ice", "iced"],
+      "responses": [
+        "Cuaca panas? Iced latte dinginin kepala, tenangin jiwa.",
+        "Iced americano biar seger tapi tetap nendang kafeinnya.",
+        "Es kopi susu kekinian? Boleeeh, manis-gurihnya juara.",
+        "Cold brew smooth dan low-acid, enak buat diseruput lama-lama."
+      ]
+    },
+    {
+      "keyword": ["panas", "hangat", "hot"],
+      "responses": [
+        "Hot latte buat pelukan hangat versi kopi.",
+        "Cappuccino panas, foam-nya lembut kayak awan.",
+        "Hot americano, simple dan mantap buat fokus.",
+        "Butuh yang bener-bener hangat? Coba flat white panas."
+      ]
+    },
+    {
+      "keyword": ["latte"],
+      "responses": [
+        "Latte klasik siap, lembut dan ramah di lidah.",
+        "Mau latte dengan twist? Vanilla latte bisa jadi mood booster.",
+  "Mocha latte dengan cokelat lembut, comfort banget tanpa kacang.",
+        "Caramel latte manisnya pas, cocok buat healing tipis-tipis."
+      ]
+    },
+    {
+      "keyword": ["espresso"],
+      "responses": [
+        "Espresso single shot? Gas! Cepat, padat, langsung bangun.",
+        "Double shot espresso kalau misi kamu: fokus maksimal.",
+        "Mau lebih pekat? Ristretto, lebih konsentrat dari espresso.",
+        "Affogato kalau mau seru: espresso ketemu es krim vanilla."
+      ]
+    },
+    {
+      "keyword": ["cappuccino", "capucino", "cap"],
+      "responses": [
+        "Cappuccino dengan foam tebal, siap bangunin jiwamu.",
+        "Cobain cappuccino tabur cocoa biar ada sentuhan manisnya.",
+        "Dry cappuccino kalau suka foam lebih banyak.",
+        "Wet cappuccino kalau mau lebih creamy."
+      ]
+    },
+    {
+      "keyword": ["capek", "lelah", "cape", "kelelahan"],
+      "responses": [
+        "Wah, capek ya? Caramel macchiato bisa jadi pelukan manis dalam bentuk kopi ☕.",
+        "Kalau lagi lelah, hot latte yang lembut bisa nenangin badan dan pikiran.",
+        "Flat white hangat enak buat recharge pelan-pelan.",
+        "Mocha hangat juga boleh, manis-cokelatnya bikin adem."
+      ]
+    },
+    {
+      "keyword": ["ngantuk", "kantuk", "sleepy"],
+      "responses": [
+        "Ngantuk? Tenang, gue punya cappuccino yang bisa bangunin jiwamu.",
+        "Espresso shot langsung, biar tombol ON kamu kepencet!",
+        "Iced americano juga bisa, seger tapi kafeinnya nendang.",
+        "Kalau mau creamy tapi tetap bangun, piccolo latte oke banget."
+      ]
+    },
+    {
+      "keyword": ["galau", "sedih", "bete", "overthinking", "gundah"],
+      "responses": [
+        "Galau? Cold brew smooth bisa nemenin kamu mikir pelan-pelan.",
+        "Hot caramel latte, manisnya kayak pelukan santai biar hati lebih adem.",
+        "Cappuccino hangat dengan tabur cocoa — comfort di setiap teguk.",
+  "Vanilla latte hangat aromanya menenangkan, enak buat ngerapiin pikiran."
+      ]
+    },
+    {
+      "keyword": ["senang", "happy", "hepi", "bahagia"],
+      "responses": [
+        "Lagi senang? Rayakan dengan iced latte — seger dan ceria!",
+        "Caramel macchiato juga cocok buat nambah vibes positif.",
+        "Vanilla latte dingin: ringan, manis, pas buat mood bagus.",
+        "Affogato seru juga, kopi ketemu es krim — vibes party mini!"
+      ]
+    },
+    {
+      "keyword": ["asam", "acid", "fruity", "buah"],
+      "responses": [
+        "Suka asam yang fruity? Pour-over Kenya bisa bikin lidah menari.",
+        "V60 Ethiopia, asam floral yang elegan.",
+        "Cold brew single origin fruity, asamnya halus dan bersih.",
+        "Americano dari bean fruity kalau mau lebih ringan tapi tetap segar."
+      ]
+    },
+    {
+      "keyword": ["tanpa susu", "no milk", "hitam", "black"],
+      "responses": [
+        "Kopi hitam? Americano atau long black siap temani fokusmu.",
+        "Mau yang pure? Espresso atau pour-over tanpa basa-basi.",
+        "Manual brew kayak V60 bisa kasih rasa bean yang jernih.",
+        "Cold brew black, smooth dan minim asam."
+      ]
+    }
+  ],
+  "fallback_responses": [
+    "Aku baristamu hari ini. Ceritain preferensimu — pahit, manis, creamy, panas, atau dingin?",
+    "Belum nangkep seleramu nih. Kamu lagi pengin yang pahit, manis, creamy, panas, dingin, atau buat mood tertentu?",
+    "Bisa kasih clue? Kata kunci kayak 'latte', 'espresso', 'cappuccino', 'dingin', atau 'strong' bakal bantu gue nyeduhin yang pas."
+  ],
+  "greetings": [
+    "Halo! UTBrew di sini — Your Virtual Barista. Mau dibikinin apa?",
+    "Selamat datang di UTBrew! Ceritain mood kamu, biar gue racik yang cocok.",
+    "Hai! Siap brewing? Sebut aja preferensi: pahit, manis, creamy, panas, dingin, atau jenis kopi favorit."
+  ],
+  "style": {
+    "openers": [
+      "Sip,",
+      "Oke,",
+      "Siap gue racik,",
+      "Mantap,",
+      "Noted,",
+      "Gas,",
+      "Boleh,",
+      "Paham,"
+    ],
+    "bridges": [
+      "",
+      "langsung gue rekomendasiin begini:",
+      "menurut selera kamu, cocoknya:",
+      "aku saranin:"
+    ],
+    "closers": [
+      "Mau es atau panas?",
+      "Mau size regular atau large?",
+      "Kalau mau lebih creamy tinggal bilang ya.",
+      "Kalau mau lebih kuat, bisa double shot.",
+      "Kalau pengin versi manisnya dikurangin/ditambahin, tinggal bilang."
+    ]
+  }
+}
